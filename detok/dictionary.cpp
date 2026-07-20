@@ -956,9 +956,10 @@ void init_dictionary(void)
 		add_token( 0x44F, "b<\">" );
 	}
 
-	if ((mac_rom & 0x801) == 1)
+	if ((mac_rom & 0x801) == 1 || (mac_rom & 0x4000))
 	{
 /* Open Firmware 1.0.5; Power Mac 7500, 9500, 8600, etc. compiled fcode tokens */
+/* RS/6000 43p_150 tcp09267 compiled fcode tokens */
 		add_token( 0x431, "(gdoes)" );
 		add_token( 0x432, "(val)" );
 		add_token( 0x433, "(i-val)" );
@@ -1061,12 +1062,16 @@ void init_dictionary(void)
 		add_token( 0x462, "b<\">" );
 	}
 
+	if ((mac_rom & 8) || (mac_rom & 0x4000)) {
+/* Open Firmware 3; B&W G3 ROM compiled fcode tokens */
+/* RS/6000 compiled fcode tokens */
+		add_token( 0X3FE, "lb?branch" );
+		add_token( 0X3FF, "lbbranch" );
+	}
+
 	if (mac_rom & 8)
 	{
 /* Open Firmware 3; B&W G3 ROM compiled fcode tokens */
-		add_token( 0X3FE, "lb?branch" );
-		add_token( 0X3FF, "lbbranch" );
-
 		add_token( 0x438, "(gdoes)" );
 		add_token( 0x439, "(val)" );
 		add_token( 0x43A, "(i-val)" );

@@ -131,6 +131,7 @@ DumpMacRomDoErrors () {
 #	mac_rom & 4				0x0f4 16 bit fcode number
 
 #   mac_rom & 0x2000        Not a Mac ROM but an fcode image with locals.
+#   mac_rom & 0x4000        Firmware for RS/6000
 
 	if [[ -z $macrom ]]; then
 

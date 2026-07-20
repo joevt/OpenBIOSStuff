@@ -764,8 +764,8 @@ thedefault:
 							// for doing bytes between rom images of Open Firmware 2.0.3
 							decode_rom_token203();
 						}
-						if ( mac_rom & 0x4FC ) {
-							// for doing bytes between rom images in Open Firmware 2.0.3 and Open Firmware 3 and later
+						if ( mac_rom & 0x44FC ) {
+							// for doing bytes between rom images in Open Firmware 2.0.3 and Open Firmware 3 and later and RS/6000
 							decode_rom_token3();
 						}
 						break;
