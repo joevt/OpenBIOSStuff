@@ -658,7 +658,16 @@ static void decode_token(u16 token_to_decode)
 						break;
 					case 0x3fe: /* lb?branch */
 					case 0x3ff: /* lbbranch */
-						if (mac_rom) {
+						if (mac_rom & ~0x8000) {
+							decode_branch(true);
+						}
+						else {
+							decode_default();
+						}
+						break;
+					case 0x55e: /* lb?branch */
+					case 0x55d: /* lbbranch */
+						if (mac_rom & 0x8000) {
 							decode_branch(true);
 						}
 						else {
@@ -764,7 +773,7 @@ thedefault:
 							// for doing bytes between rom images of Open Firmware 2.0.3
 							decode_rom_token203();
 						}
-						if ( mac_rom & 0x44FC ) {
+						if ( mac_rom & 0xC4FC ) {
 							// for doing bytes between rom images in Open Firmware 2.0.3 and Open Firmware 3 and later and RS/6000
 							decode_rom_token3();
 						}

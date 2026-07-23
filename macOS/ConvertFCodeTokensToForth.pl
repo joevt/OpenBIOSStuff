@@ -281,7 +281,7 @@ s/(?<=\n)(${indents})base \\ \[0x0a0\] \n${indents}@ \\ \[0x06d\] \n${indents}sw
 s/(?<=\n)(${indents})dup ((?:\\ \[0x047\] )?)\n${indents}abs ((?:\\ \[0x02d\] )?)\n${indents}<# ((?:\\ \[0x096\] )?)\n${indents}u#s ((?:\\ \[0x09a\] )?)\n${indents}swap ((?:\\ \[0x049\] )?)\n${indents}sign ((?:\\ \[0x098\] )?)\n${indents}u#> /$1(.) $2$3$4$5$6$7/mg || do { $missing .= "\n(.)" }; timeit("dup abs <# u#s swap sign u#> -> (.)");
 
 s/(?<=\n)(${indents})2 ((?:\\ \[0x${fcodep}\] )?)\n${indents}pick ((?:\\ \[0x04e\] )?)\n${indents}2 ((?:\\ \[0x${fcodep}\] )?)\n${indents}pick ((?:\\ \[0x04e\] )?)\n${indents}2 ((?:\\ \[0x${fcodep}\] )?)\n${indents}pick /${1}3dup $2$3$4$5$6/mg || do { $missing .= "\n3dup" }; timeit("2 pick 2 pick 2 pick -> 3dup");
-s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe)\] )?)0x4\n${indents}b\(leave\) ((?:\\ \[0x01b\] )?)\n${indents}b\(\>resolve\) /$1\?leave $2$3/mg || do { $missing .= "\n?leave" }; timeit("b?branch b(leave) b(>resolve) -> ?leave");
+s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe|0x55e)\] )?)0x4\n${indents}b\(leave\) ((?:\\ \[0x01b\] )?)\n${indents}b\(\>resolve\) /$1\?leave $2$3/mg || do { $missing .= "\n?leave" }; timeit("b?branch b(leave) b(>resolve) -> ?leave");
 s/(?<=\n)(${indents})bl ((?:\\ \[0x0a9\] )?)\n${indents}emit /$1space $2/mg || do { $missing .= "\nspace" }; timeit("bl emit -> space");
 s/(?<=\n)(${indents})\(\.\) ((?:\\ \[0x${fcodep}\] )*)\n${indents}type ((?:\\ \[0x090\] )?)\n${indents}space /$1s. $2$3/mg || do { $missing .= "\ns." }; timeit("(.) type space -> s.");
 
@@ -301,16 +301,16 @@ s/(?<=\n)(${indents})b\(to\) ((?:\\ \[0x0c3\] )?)([^ ]+ )((?:\\ \[0x${fcodep}\] 
 s/(?<=\n)(${indents})b\(([a-z+?]+)\) /$1$2 /mg || do { $missing .= "\nb(leave,case,endcase)" }; timeit("b(leave) b(case) b(endcase) -> leave case endcase");
 
 s/(?<=\n)(${indents})b\(<mark\) /$1begin /mg || do { $missing .= "\nbegin" }; timeit("begin");
-s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe)\] )?)0x(?:ffffffff)?(?:ffff)?([89a-f][\da-f]{3})\b/$1until \\ (0x$3) $2/mg || do { $missing .= "\nuntil" }; timeit("until");
-s/(?<=\n)(${indentsnotgreedy})${indent}l?bbranch ((?:\\ \[(?:0x013|0x3ff)\] )?)(0x[\da-f]{1,4})\n${indents}b\(>resolve\) /$1else \\ ($3) $2/mg || do { $missing .= "\nelse" }; timeit("else");
-                  s/(?<=\n)(${indents})l?bbranch ((?:\\ \[(?:0x013|0x3ff)\] )?)(0x[\da-f]{1,4})\n${indents}b\(>resolve\) /$1else \\ ($3) $2/mg && do { print STDERR "Got bad Else.\n" }; timeit("else");
-s/(?<=\n)(${indents})l?bbranch ((?:\\ \[(?:0x013|0x3ff)\] )?)0x(?:ffffffff)?(?:ffff)?([89a-f][\da-f]{3})\b/$1again \\ (0x$3) $2/mg || do { $missing .= "\nagain" }; timeit("again");
+s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe|0x55e)\] )?)0x(?:ffffffff)?(?:ffff)?([89a-f][\da-f]{3})\b/$1until \\ (0x$3) $2/mg || do { $missing .= "\nuntil" }; timeit("until");
+s/(?<=\n)(${indentsnotgreedy})${indent}l?bbranch ((?:\\ \[(?:0x013|0x3ff|0x55d)\] )?)(0x[\da-f]{1,4})\n${indents}b\(>resolve\) /$1else \\ ($3) $2/mg || do { $missing .= "\nelse" }; timeit("else");
+                  s/(?<=\n)(${indents})l?bbranch ((?:\\ \[(?:0x013|0x3ff|0x55d)\] )?)(0x[\da-f]{1,4})\n${indents}b\(>resolve\) /$1else \\ ($3) $2/mg && do { print STDERR "Got bad Else.\n" }; timeit("else");
+s/(?<=\n)(${indents})l?bbranch ((?:\\ \[(?:0x013|0x3ff|0x55d)\] )?)0x(?:ffffffff)?(?:ffff)?([89a-f][\da-f]{3})\b/$1again \\ (0x$3) $2/mg || do { $missing .= "\nagain" }; timeit("again");
 s/(?<=\n)(${indents})b\(>resolve\) /$1then /mg || do { $missing .= "\nthen" }; timeit("then");
-s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe)\] )?)(0x[\da-f]+)/$1if \\ ($3) $2/mg || do { $missing .= "\nif" }; timeit("if");
+s/(?<=\n)(${indents})l?b\?branch ((?:\\ \[(?:0x014|0x3fe|0x55e)\] )?)(0x[\da-f]+)/$1if \\ ($3) $2/mg || do { $missing .= "\nif" }; timeit("if");
 
 my $repeats = 0;
 #         1           2                                                         3                                      4     5                                             
-while (/(?<=\n)(${indents})(if) \\ \(0x[\da-f]{1,4}\) (?:\\ \[(?:0x014|0x3fe)\] )?(\n)(?:\1${indent}[^\n]*\n)*\1${indent}(again( \\ \(0x[89a-f][\da-f]{3}\) (?:\\ \[(?:0x013|0x3ff)\] )?)\n\1then )/mg) {
+while (/(?<=\n)(${indents})(if) \\ \(0x[\da-f]{1,4}\) (?:\\ \[(?:0x014|0x3fe|0x55e)\] )?(\n)(?:\1${indent}[^\n]*\n)*\1${indent}(again( \\ \(0x[89a-f][\da-f]{3}\) (?:\\ \[(?:0x013|0x3ff|0x55d)\] )?)\n\1then )/mg) {
 	substr($_, $-[4], $+[4] - $-[4], "repeat$5");
 	substr($_, $-[2], $+[2] - $-[2], "while");
 	pos = $-[3] + 3; # while is 3 characters longer than if

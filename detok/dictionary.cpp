@@ -977,6 +977,29 @@ void init_dictionary(void)
 		add_token( 0x454, "b<\">" );
 	}
 
+	if (mac_rom & 0x8000)
+	{
+/* RS/6000 43p_140 tig97161 compiled fcode tokens */
+		add_token( 0x432, "(gdoes)" );
+		add_token( 0x433, "(val)" );
+		add_token( 0x434, "(i-val)" );
+		add_token( 0x435, "b<to>" );
+		add_token( 0x436, "b<to>1" );
+		add_token( 0x437, "(i-to)" );
+		add_token( 0x438, "(var)" );
+		add_token( 0x439, "(i-var)" );
+		add_token( 0x43D, "(defer)" );
+		add_token( 0x43E, "(i-defer)" );
+		add_token( 0x43F, "(field)" );
+		add_token( 0x440, "b<lit>" );
+		add_token( 0x441, "b<'>" );
+		add_token( 0x442, "{'}" );
+		add_token( 0x455, "b<\">" );
+
+		add_token( 0x55D, "lbbranch" );
+		add_token( 0x55E, "lb?branch" );
+	}
+
 	if (mac_rom & 0x1000)
 	{
 /* Open Firmware CHRP 1.1B3; compiled fcode tokens */
