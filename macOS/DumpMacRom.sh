@@ -100,7 +100,7 @@ DumpMacRomDoErrors () {
 	dstFile3="Part2.txt"
 	dstFile4="Part2.of"
 
-#	mac_rom > 0xfff			undefined
+#	mac_rom > 0xFFF			undefined
 #
 #	mac_rom == 0			assume first byte is fcode
 #	mac_rom != 0			assume first byte is not fcode - include disassembly of parts that are not fcode
@@ -111,7 +111,7 @@ DumpMacRomDoErrors () {
 #	mac_rom & 0x4FC			0x000 start of fcode image			decode_rom_token3
 #
 #	mac_rom & 4				0x0f8 code<<< >>> 					decode_s
-#	mac_rom != 0			0x3fe lb?branch, 0x3ff lbbranch		decode_branch(long)
+#	mac_rom != 0			0x3fe lb?branch, 0x3FF lbbranch		decode_branch(long)
 #	mac_rom & 0x901			0x401 b(pushlocals)					local_variables_declaration
 #	(mac_rom & 0x901) == 0	0x407 b(pushlocals), 0x408..0x40F
 #
