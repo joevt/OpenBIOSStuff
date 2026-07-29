@@ -467,6 +467,8 @@ static void decode_start(void)
 	u16 fcchecksum, checksum=0;
 	u32 newLen;
 	u32 newEndPos=0;
+	u32 calcLen;
+	u32 calcEndPos;
 	u32 numCheckSumBytes=0;
 	u32 i;
 	bool problem=TRUE;
@@ -509,6 +511,31 @@ static void decode_start(void)
 			)
 			{
 				fclen=newEndPos;
+				indent=0;
+				problem=FALSE;
+
+				offs16 = current_token_fcode != 0x0fd; /* version1 */
+				gStartPos=current_token_pos;
+				got_start = TRUE;
+			}
+		}
+		else {
+			calcEndPos = (u32)filelen;
+			calcLen = calcEndPos - current_token_pos;
+		
+			numCheckSumBytes = calcLen - 8;
+			
+			for (i=0; i < numCheckSumBytes; i++)
+				checksum+=get_num8();
+
+			if (
+				current_token_pos==0 || fcchecksum==checksum || (
+					fcformat==8
+					&& ((instruction & 0xFC000002) != 0x48000000) // not a b or blr instruction
+				)
+			)
+			{
+				fclen=calcEndPos;
 				indent=0;
 				problem=FALSE;
 
