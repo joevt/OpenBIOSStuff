@@ -81,8 +81,8 @@ DumpMacRomDoErrors () {
 	theError="${1}"
 	tmpErrors="${TempFolder}/tmpErrors.txt"
 
-	sed -E "/${theError}/ { w ${tmpErrors}
-		d ; }" remainingErrors.txt > remainingErrors2.txt
+	LANG=C sed -E "/${theError}/ { w ${tmpErrors}
+		d ; }" remainingErrors.txt > remainingErrors2.txt || echo "sed1 fail"
 	echo $(wc -l "${tmpErrors}") "${theError}" >> errorCounts.txt
 	cat "${tmpErrors}" >> errors2.txt
 	rm remainingErrors.txt
@@ -357,10 +357,14 @@ DumpMacRomDoErrors () {
 		rm ferrors.txt
 	else
 		echo bbedit '"'$( find "$(pwd)" -name 'ferrors.txt' -maxdepth 1 )'"'
-		sed -E "/.*\[0x([0-9a-f]{3,4})\] */s// \1/; /^ *(.{4})$/s//\1/" ferrors.txt | sort
+		{ 
+			LANG=C sed -E "/.*\[0x([0-9a-f]{3,4})\] */s// \1/; /^ *(.{4})$/s//\1/" ferrors.txt || echo "sed2 fail"
+		} | sort
 	fi
 
-	sed -nE "/.*(mac_rom_[^ ]+).*/s//\1/p" "${dstFile3}" | sort -u > mac_rom_b_usage.txt
+	{
+		LANG=C sed -nE "/.*(mac_rom_[^ ]+).*/s//\1/p" "${dstFile3}" || echo "sed3 fail"
+	} | sort -u > mac_rom_b_usage.txt
 	if (( $(stat -f %z mac_rom_b_usage.txt) == 0 )); then
 		rm mac_rom_b_usage.txt
 	fi
@@ -379,7 +383,7 @@ DumpMacRomDoErrors () {
 	' \
 	errors.txt | sort > fcode_defines.txt
 
-	sed -E "/^ *[0-9]+: [0-9A-Fa-f]+: (.*)/s//\1/" "${dstFile3}" > "${TempFolder}/Part2.txt"
+	LANG=C sed -E "/^ *[0-9]+: [0-9A-Fa-f]+: (.*)/s//\1/" "${dstFile3}" > "${TempFolder}/Part2.txt" || echo "sed4 fail"
 	if (( $(stat -f %z "${TempFolder}/Part2.txt") == 0 )); then
 		rm "${TempFolder}/Part2.txt"
 	else
